@@ -7,6 +7,9 @@ include:category-ai-!cn
 include:pubmatic
 include:taboola
 
+fullstory.com
+scorecardresearch.com
+
 # Anti-censorship & Anti-GFW & Privacy protection & VPN tools
 include:category-anticensorship
 include:category-proxy-tunnels
@@ -30,6 +33,7 @@ include:typography
 include:webtype
 
 bunka.go.jp
+uxthemes.com
 
 # Automobile
 include:bmw
@@ -102,6 +106,8 @@ include:udemy
 include:w3schools
 include:zotero
 
+ankiuser.net
+ankiweb.net
 chemequations.com # 线上化学方程式！
 geogebra.org
 wolframalpha.com
@@ -110,10 +116,11 @@ wolframalpha.com
 include:category-entertainment
 
 # File & Image & Video hosting
+include:category-netdisk-!cn
+
 include:0x0
 include:casimages
 include:cloudinary
-include:dropbox
 include:gfycat
 include:imagebam
 include:imagecurl
@@ -121,13 +128,11 @@ include:imageshack
 include:imagetwist
 include:imgbb
 include:imgur
-include:pikpak
 include:pixhost
 include:postimages
 include:pstorage
 include:rumble
 include:streamable
-include:terabox
 
 # Forums & Social network
 include:category-forums
@@ -153,6 +158,7 @@ include:falungong
 include:category-android-app-download
 include:category-antivirus
 include:category-browser-!cn
+include:category-consent-management
 include:category-enhance-gaming
 include:category-mobile-repair
 include:category-ntp
@@ -205,7 +211,6 @@ include:liberapay
 include:localizejs
 include:madshi
 include:mapbox
-include:mega
 include:netlify
 include:notion
 include:okaapps
@@ -237,9 +242,9 @@ include:tidelift
 include:trello
 include:tumblr
 include:tutanota
+include:twilio
 include:vercel
 include:wix
-include:wordpress
 include:zendesk
 include:zeplin
 include:zoho
@@ -249,33 +254,38 @@ include:zoom
 auroraoss.com
 ## BiliPlus
 biliplus.com
+## Calibre
+calibre-ebook.com
+## Canny (Customer Feedback Management)
+canny.io
 ## CataBoom
 cataboom.com
-## Consent Management Platforms / Cookie service
-consentpro.com
-cookiepro.com
-cookielaw.org
-onetrust.com
-osano.com
-usercentrics.eu
+## CCleaner
+ccleaner.com
 ## Dynatrace
 dynatrace.com
 ## FamilySearch
 familysearch.org
+## LanguageTool (Grammar Checker)
+languagetool.org
 ## Greasy Fork
 greasyfork.org
 ## Online LaTeX Editor
 cloudlatex.io
 overleaf.com
-## Translator & Dictionary
-include:linguee
-collinsdictionary.com
-ldoceonline.com
-immersivetranslate.com # 沉浸式翻译 (国际版)
 ## OriginLab (Graphing for Science and Engineering)
 originlab.com
 ## OsmAnd
 osmand.net
+## Xiaomi Flash (not affiliated with the official Xiaomi)
+xiaomiflash.com
+
+## Translators & Dictionaries
+include:linguee
+collinsdictionary.com
+ldoceonline.com
+immersivetranslate.com # 沉浸式翻译 (国际版)
+imtintl.com # 沉浸式翻译 (国际版)
 
 # Software development
 include:category-dev
@@ -311,7 +321,7 @@ wiki.gg
 
 # Others
 include:avaxhome
-include:espressif
+include:espressif @!cn
 include:familymart
 include:fzdm
 include:hkedcity
@@ -327,4 +337,6 @@ include:windy
 include:xdty
 include:xingrz
 
+avermedia.com
 sinyalee.com
+zhangzhehan.net
