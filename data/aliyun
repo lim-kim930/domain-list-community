@@ -1,6 +1,7 @@
 alibabadns.com
 alicdn.com
 alicloudapi.com
+alicloudccp.com
 alidayu.com
 alidns.com
 aligfwaf.com
@@ -73,6 +74,7 @@ oss-cn-shanghai.aliyuncs.com
 oss-cn-shenzhen.aliyuncs.com
 oss-cn-wulanchabu.aliyuncs.com
 oss-cn-zhangjiakou.aliyuncs.com
+oss-enet.aliyuncs.com
 oss-eu-central-1.aliyuncs.com @!cn
 oss-eu-west-1.aliyuncs.com @!cn
 oss-me-east-1.aliyuncs.com @!cn
@@ -82,8 +84,8 @@ registry.aliyuncs.com
 
 # Ads/tracking
 acjs.aliyun.com @ads
-adash-emas.cn-hangzhou.aliyuncs.com @ads
-adash.man.aliyuncs.com @ads
+adash-emas.cn-hangzhou.aliyuncs.com @ads @telemetry
+adash.man.aliyuncs.com @ads @telemetry
 alimama.alicdn.com @ads
 atanx.alicdn.com @ads
 atanx2.alicdn.com @ads

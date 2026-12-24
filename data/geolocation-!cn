@@ -3,7 +3,7 @@
 # AI Chat
 include:category-ai-!cn
 
-# Advertisment & Analytics
+# Advertisement & Analytics
 include:pubmatic
 include:taboola
 
@@ -38,14 +38,8 @@ include:bridgestone
 include:tesla
 include:volvo
 
-# Bank & Finance
+# Bank & Finance & Payment
 include:category-finance
-include:mastercard
-include:paypal
-include:softbank
-include:visa
-## アプリペイ
-app-pay.jp
 
 # CDN companies & Services
 include:category-cdn-!cn
@@ -103,8 +97,10 @@ include:zotero
 ankiuser.net
 ankiweb.net
 chemequations.com # 线上化学方程式！
+full:courses.myecnu.org # ECNU·课栈
 divdyn.com
 geogebra.org
+githubhelp.com
 wolframalpha.com
 
 # Entertainment & Games & Music & Podcasts & Videos
@@ -143,7 +139,7 @@ include:category-orgs
 # Porn
 include:category-porn
 
-# Services & Softwares
+# Services & Software
 include:category-android-app-download
 include:category-antivirus
 include:category-browser-!cn
@@ -218,20 +214,16 @@ include:sb
 include:setapp
 include:sharethis
 include:slideshare
-include:sourceforge
 include:squareup
 include:startpage
 include:steemit
 include:svp
-include:test-ipv6
 include:tex
 include:tidelift
 include:trello
 include:tumblr
 include:tutanota
 include:twilio
-include:vercel
-include:wix
 include:zendesk
 include:zeplin
 include:zoho

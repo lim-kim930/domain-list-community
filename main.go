@@ -132,6 +132,7 @@ func (gs *GeoSites) assembleDat(task DatTask) error {
 	switch task.Mode {
 	case ModeAll:
 		geoSiteList.Entry = gs.Sites
+
 	case ModeAllowlist:
 		allowedIdxes := make([]int, 0, len(task.Lists))
 		for _, list := range task.Lists {
@@ -151,6 +152,7 @@ func (gs *GeoSites) assembleDat(task DatTask) error {
 		for i, idx := range allowedIdxes {
 			geoSiteList.Entry[i] = gs.Sites[idx]
 		}
+
 	case ModeDenylist:
 		deniedMap := make(map[int]bool, len(task.Lists))
 		for _, list := range task.Lists {
@@ -172,6 +174,9 @@ func (gs *GeoSites) assembleDat(task DatTask) error {
 				}
 			}
 		}
+
+	default:
+		return fmt.Errorf("invalid task mode %q", task.Mode)
 	}
 
 	protoBytes, err := proto.Marshal(geoSiteList)
@@ -250,7 +255,7 @@ func parseEntry(typ, rule string) (*Entry, []string, error) {
 
 	slices.Sort(entry.Attrs)                  // Sort attributes
 	entry.Attrs = slices.Compact(entry.Attrs) // Remove duplicated attributes
-	// Formated plain entry: type:domain.tld:@attr1,@attr2
+	// Formatted plain entry: type:domain.tld:@attr1,@attr2
 	var plain strings.Builder
 	plain.Grow(plen)
 	plain.WriteString(entry.Type)
@@ -393,6 +398,10 @@ func (p *Processor) loadData(listName string, path string) error {
 		} else {
 			typ = strings.ToLower(typ)
 		}
+		if !dlc.SupportedRuleTypes[typ] {
+			return fmt.Errorf("unsupported rule type %q in %q at line %d", typ, path, lineIdx)
+		}
+
 		if typ == dlc.RuleTypeInclude {
 			inc, err := parseInclusion(rule)
 			if err != nil {
@@ -411,7 +420,11 @@ func (p *Processor) loadData(listName string, path string) error {
 			pl.Entries = append(pl.Entries, entry)
 		}
 	}
-	return scanner.Err()
+
+	if err := scanner.Err(); err != nil {
+		return fmt.Errorf("error in %q at line %d: %w", path, lineIdx+1, err)
+	}
+	return nil
 }
 
 func isMatchAttrFilters(entry *Entry, incFilter *Inclusion) bool {
@@ -433,7 +446,7 @@ func isMatchAttrFilters(entry *Entry, incFilter *Inclusion) bool {
 
 // polishList trims redundant full/domain type subdomains and returns sorted lists
 // A domain with attr(s) trims subdomains with same attr(s) and subdomains without attr
-// A subdomain with attr(s) can only be trimed by parent domain with same attr(s)
+// A subdomain with attr(s) can only be trimmed by parent domain with same attr(s)
 func polishList(roughMap map[string]*Entry) []*Entry {
 	finalList := make([]*Entry, 0, len(roughMap))
 	queuingList := make([]*Entry, 0, len(roughMap))
@@ -611,7 +624,7 @@ func run() error {
 		var err error
 		tasks, err = loadTasks(*datProfile)
 		if err != nil {
-			return fmt.Errorf("failed to loadTasks %q: %v", *datProfile, err)
+			return fmt.Errorf("failed to loadTasks %q: %w", *datProfile, err)
 		}
 	}
 	for _, task := range tasks {
